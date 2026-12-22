@@ -51,8 +51,8 @@ const inputLength = input.length;
 
 // Answers are shorter than the input as a whole, but a file of empty or
 // one-character lines grows (each becomes "INVALID\n"), so start with
-// twice the input size and double if a line ever needs the room.
-let output = Buffer.allocUnsafe(inputLength * 2 + 64);
+// the input size plus a margin and double if a line ever needs the room.
+let output = Buffer.allocUnsafe(inputLength + 131072);
 let outPos = 0;
 
 const digits = new Uint8Array(64); // ASCII digits of the current line
